@@ -7,7 +7,7 @@
   },
   "description": "Custom Lovelace Card for Route Tracker",
   "devDependencies": {
-    "@types/leaflet": "^1.9.8",
+    "@types/leaflet": "^1.9.23",
     "@types/leaflet-polylinedecorator": "^1.6.3",
     "@vitest/coverage-v8": "^5.1.1",
     "happy-dom": "^21.0.4",
