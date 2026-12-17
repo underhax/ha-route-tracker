@@ -19,10 +19,7 @@ export interface RouteTrackerEntityState {
 export type RouteTrackerStates = Record<string, RouteTrackerEntityState | undefined>;
 
 export type RouteEntityEligibility =
-  | 'eligible'
-  | 'unsupported_person'
-  | 'unsupported_tracker'
-  | 'unsupported_entity';
+  'eligible' | 'unsupported_person' | 'unsupported_tracker' | 'unsupported_entity';
 
 export interface EligibleRouteEntity {
   entityId: string;
