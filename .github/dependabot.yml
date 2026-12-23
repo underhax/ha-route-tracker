@@ -9,6 +9,10 @@ updates:
       include: scope
     cooldown:
       default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - "*"
 
   - package-ecosystem: npm
     directory: /frontend
@@ -19,6 +23,10 @@ updates:
       include: scope
     cooldown:
       default-days: 7
+    groups:
+      npm:
+        patterns:
+          - "*"
 
   - package-ecosystem: pip
     directory: /.github
@@ -29,3 +37,7 @@ updates:
       include: scope
     cooldown:
       default-days: 2
+    groups:
+      pip:
+        patterns:
+          - "*"
