@@ -7,7 +7,7 @@ Route Tracker is a Home Assistant custom integration and Lovelace card for viewi
 ---
 
 [![ShellCheck Lint](https://github.com/underhax/ha-route-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/underhax/ha-route-tracker/actions/workflows/ci.yml)
-[![HACS](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/custom-components/hacs)
+[![Home Assistant Marketplace](https://img.shields.io/badge/Home%20Assistant-Marketplace-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![GitHub last commit](https://img.shields.io/github/last-commit/underhax/ha-route-tracker)](https://github.com/underhax/ha-route-tracker/commits/main)
 [![GitHub issues](https://img.shields.io/github/issues/underhax/ha-route-tracker)](https://github.com/underhax/ha-route-tracker/issues)
 [![GitHub repo size](https://img.shields.io/github/repo-size/underhax/ha-route-tracker)](https://github.com/underhax/ha-route-tracker)
@@ -29,25 +29,21 @@ Consider these external requests when evaluating your network and location-priva
 
 Tested with:
 
-- Home Assistant 2026.10.4
-- HACS 2.0.5
+- Home Assistant 2026.12.3
 
 ## Installation
 
-Install Route Tracker through HACS or from a GitHub Release archive.
+Install Route Tracker through the Home Assistant Marketplace or from a GitHub Release archive.
 
 > [!CAUTION]
 > Source code archives do not include the compiled frontend assets required by the Lovelace card and will not work. Do **not** install a GitHub source archive or clone the repository directly into `custom_components`.
 
-### HACS (Recommended)
+### Home Assistant Marketplace
 
-> [!NOTE]
-> See the [HACS documentation](https://hacs.xyz/docs/faq/custom_repositories) for details.
-
-1. Open **HACS** and select **Custom repositories**.
-2. Add `https://github.com/underhax/ha-route-tracker` as an **Integration** repository.
-3. Install **Route Tracker**.
-4. Restart Home Assistant.
+1. Open **Settings** > **Marketplace** in Home Assistant.
+2. In the upper-right corner, select **Add from link**.
+3. Under **GitHub link**, enter `https://github.com/underhax/ha-route-tracker` and select **Add** (connect a GitHub account if prompted).
+4. Install **Route Tracker** and restart Home Assistant.
 
 ### Manual installation
 

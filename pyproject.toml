@@ -30,6 +30,11 @@ addopts = [
     "--cov=custom_components.route_tracker",
     "--cov-report=term-missing",
 ]
+filterwarnings = [
+    "ignore:Inheritance class HomeAssistantApplication from web\\.Application is discouraged:DeprecationWarning:homeassistant\\.components\\.http\\.server",
+    "ignore:It is recommended to use web\\.AppKey instances for keys\\.:aiohttp.web_app.NotAppKeyWarning:homeassistant\\.components\\.http\\.server",
+    "ignore:'asyncio\\.iscoroutinefunction' is deprecated:DeprecationWarning:backoff\\.",
+]
 
 [tool.basedpyright]
 pythonVersion = "3.14"

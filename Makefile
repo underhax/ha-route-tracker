@@ -1,7 +1,7 @@
 .PHONY: install frontend-biome frontend-biome-fix frontend-biome-migrate frontend-check frontend-test frontend-outdated frontend-outdated-all frontend-coverage integration-check integration-test integration-outdated integration-outdated-all verify frontend-build frontend-build-docker
 
 install:
-	uv venv --allow-existing
+	uv venv --python 3.14 --allow-existing
 	uv pip install -r .github/requirements_test.txt
 	npm --prefix frontend ci --ignore-scripts
 

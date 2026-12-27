@@ -1,5 +1,5 @@
 from types import MappingProxyType
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Protocol, cast
 from unittest.mock import patch
 
 from homeassistant.config_entries import ConfigEntry
@@ -10,6 +10,54 @@ if TYPE_CHECKING:
     from homeassistant.helpers import entity_registry as er
 
 from custom_components.route_tracker.sensor import RouteTrackerSensor
+
+
+class _TestDeviceRegistry(Protocol):
+    def async_get_or_create(
+        self,
+        *,
+        config_entry_id: str,
+        identifiers: set[tuple[str, str]],
+    ) -> dr.DeviceEntry: ...
+
+
+class _TestEntityRegistry(Protocol):
+    def async_get_or_create(
+        self,
+        domain: str,
+        platform: str,
+        unique_id: str,
+        **kwargs: object,
+    ) -> er.RegistryEntry: ...
+
+
+def _get_or_create_device(
+    registry: dr.DeviceRegistry,
+    *,
+    config_entry_id: str,
+    identifiers: set[tuple[str, str]],
+) -> dr.DeviceEntry:
+    typed_registry = cast("_TestDeviceRegistry", cast("object", registry))
+    return typed_registry.async_get_or_create(
+        config_entry_id=config_entry_id,
+        identifiers=identifiers,
+    )
+
+
+def _get_or_create_entity(
+    registry: er.EntityRegistry,
+    domain: str,
+    platform: str,
+    unique_id: str,
+    *,
+    device_id: str,
+    original_device_class: str | None = None,
+) -> er.RegistryEntry:
+    kwargs: dict[str, object] = {"device_id": device_id}
+    if original_device_class is not None:
+        kwargs["original_device_class"] = original_device_class
+    typed_registry = cast("_TestEntityRegistry", cast("object", registry))
+    return typed_registry.async_get_or_create(domain, platform, unique_id, **kwargs)
 
 
 async def test_battery_level_extraction(
@@ -35,15 +83,22 @@ async def test_battery_level_extraction(
         "async_get_entry",
         return_value=entry,
     ):
-        device = device_registry.async_get_or_create(
-            config_entry_id=entry.entry_id, identifiers={("test", "test_id")}
+        device = _get_or_create_device(
+            device_registry,
+            config_entry_id=entry.entry_id,
+            identifiers={("test", "test_id")},
         )
 
-    tracker_entry = entity_registry.async_get_or_create(
-        "device_tracker", "test", "tracker", device_id=device.id
+    tracker_entry = _get_or_create_entity(
+        entity_registry,
+        "device_tracker",
+        "test",
+        "tracker",
+        device_id=device.id,
     )
 
-    battery_entry = entity_registry.async_get_or_create(
+    battery_entry = _get_or_create_entity(
+        entity_registry,
         "sensor",
         "test",
         "battery",
@@ -71,7 +126,8 @@ async def test_battery_level_extraction(
 
     assert sensor.extra_state_attributes.get("battery_level") == 63.0
 
-    battery2_entry = entity_registry.async_get_or_create(
+    battery2_entry = _get_or_create_entity(
+        entity_registry,
         "sensor",
         "test",
         "battery2",

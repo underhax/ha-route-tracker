@@ -1,5 +1,5 @@
 from types import MappingProxyType
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Protocol, cast
 
 from homeassistant import config_entries
 from homeassistant.config_entries import ConfigEntry
@@ -23,6 +23,14 @@ from custom_components.route_tracker.sensor import (
 )
 
 
+class _TypedEntityName(Protocol):
+    name: str | None
+
+
+def _get_entity_name(entity: Entity) -> str | None:
+    return cast("_TypedEntityName", cast("object", entity)).name
+
+
 def test_sensor_uses_custom_friendly_name(hass: HomeAssistant) -> None:
     """Ensure a configured display name takes precedence over the fallback."""
     sensor = RouteTrackerSensor(
@@ -32,7 +40,7 @@ def test_sensor_uses_custom_friendly_name(hass: HomeAssistant) -> None:
         "Phone history",
     )
 
-    assert sensor.name == "Phone history"
+    assert _get_entity_name(sensor) == "Phone history"
     assert sensor.entity_id == "sensor.virtual_device_tracker_phone"
 
 
@@ -47,7 +55,7 @@ def test_sensor_uses_entity_derived_name_when_name_is_empty(
         None,
     )
 
-    assert sensor.name == "virtual_device_tracker_phone"
+    assert _get_entity_name(sensor) == "virtual_device_tracker_phone"
 
 
 async def test_setup_creates_sensors_only_for_device_trackers(
@@ -84,7 +92,7 @@ async def test_setup_creates_sensors_only_for_device_trackers(
 
     assert len(added_entities) == 1
     assert isinstance(added_entities[0], RouteTrackerSensor)
-    assert added_entities[0].name == "Phone history"
+    assert _get_entity_name(added_entities[0]) == "Phone history"
 
 
 async def test_setup_with_invalid_options(hass: HomeAssistant) -> None:
