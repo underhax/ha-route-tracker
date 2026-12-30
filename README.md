@@ -29,7 +29,7 @@ Consider these external requests when evaluating your network and location-priva
 
 Tested with:
 
-- Home Assistant 2026.12.3
+- Home Assistant 2026.12.4
 
 ## Installation
 
